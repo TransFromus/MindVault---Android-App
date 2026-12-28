@@ -375,6 +375,20 @@
     }
     .link-dot { opacity: 1; }
   }
+  /* ---------- legal pop-ups ---------- */
+  .modal { width: min(44rem, calc(100% - 24px)); max-height: min(88vh, 60rem); padding: 0; overflow: auto; overscroll-behavior: contain; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; }
+  .modal::backdrop { background: rgb(0 0 0 / .65); }
+  .modal-bar { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 10px; background: var(--surface); }
+  .modal-close { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; width: 36px; height: 36px; cursor: pointer; }
+  .modal-close:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+  .modal-body { padding: 0 24px 24px; overflow-wrap: break-word; }
+  .modal-body h2 { font-size: 1.5rem; margin: 0 0 10px; hyphens: auto; }
+  .modal-body h3 { font-size: 1.1rem; margin: 22px 0 6px; }
+  .modal-body h4 { font-size: 1rem; margin: 16px 0 4px; }
+  .modal-body p, .modal-body li { font-size: .95rem; color: var(--fg-dim); margin: 0 0 8px; }
+  .modal-body a { color: var(--brass); }
+  .modal .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html:has(.modal[open]) { overflow: hidden; }
 </style>
 
 </head>
@@ -620,12 +634,136 @@
 <footer>
   <div class="wrap foot">
     <span class="mark">TMNFR Development</span>
-    <a href="impressum.html" id="link-imprint" data-i18n="nav-imprint">Imprint</a>
-    <a href="datenschutz.html#en" id="link-privacy" data-i18n="nav-privacy">Privacy</a>
+    <a href="#impressum" id="link-imprint" data-i18n="nav-imprint">Imprint</a>
+    <a href="#datenschutz" id="link-privacy" data-i18n="nav-privacy">Privacy</a>
     <span class="spacer"></span>
     <span data-i18n="foot">MindVault 6.0 · Android 8.0 and newer · English and Deutsch</span>
   </div>
 </footer>
+
+<dialog class="modal" id="dlg-impressum" aria-labelledby="imp-title">
+<div class="modal-bar"><form method="dialog"><button class="modal-close" autofocus>✕<span class="sr"> Schließen / Close</span></button></form></div>
+<div class="modal-body">
+<h2 id="imp-title">Impressum</h2>
+
+    <h3>Angaben gemäß § 5 DDG</h3>
+    <p>
+      <span class="fill">[NAME]</span><br>
+      <span class="fill">[ANSCHRIFT]</span>
+    </p>
+
+    <h3>Kontakt</h3>
+    <p>
+      E-Mail: <span class="fill">[E-MAIL]</span><br>
+      Telefon: <span class="fill">[TELEFON]</span>
+    </p>
+
+    <h3>Umsatzsteuer-Identifikationsnummer</h3>
+    <p>Gemäß § 27a UStG: <span class="fill">[UST-IDNR]</span></p>
+</div>
+</dialog>
+<dialog class="modal" id="dlg-datenschutz" aria-labelledby="ds-title">
+<div class="modal-bar"><form method="dialog"><button class="modal-close" autofocus>✕<span class="sr"> Schließen / Close</span></button></form></div>
+<div class="modal-body">
+<div data-legal="de" lang="de">
+<h2 id="ds-title">Datenschutzerklärung</h2>
+    <p class="meta">Stand: <span class="fill">[STAND]</span></p>
+
+    <h3>1. Verantwortlicher</h3>
+    <p>
+      <span class="fill">[NAME]</span><br>
+      <span class="fill">[ANSCHRIFT]</span><br>
+      E-Mail: <span class="fill">[E-MAIL]</span>
+    </p>
+
+    <h3>2. Die App MindVault</h3>
+
+    <h4>Verarbeitung auf deinem Gerät</h4>
+    <p>MindVault speichert deine Eingaben lokal auf deinem Gerät. Es gibt kein Benutzerkonto, keine Registrierung, keinen Server von uns und keine Synchronisierung. Die App fordert keine Internet-Berechtigung an und enthält keine Bibliotheken für Analyse, Werbung oder Absturzberichte. Wir erhalten keine der Daten, die du in der App speicherst.</p>
+    <p>Gespeichert wird, was du selbst einträgst:</p>
+    <ul>
+      <li>Angaben zu Personen, zum Beispiel Namen, Profilbild, Wohnorte, Geburtsdatum, Beziehungsstatus und Beziehungen, Ausbildung und Beruf, Kategorien, Tags und Notizen</li>
+      <li>Treffen mit Datum, Uhrzeit, Kontaktart, Teilnehmenden, Themen und Notizen</li>
+      <li>Filme und Serien mit Titel, Coverbild, Daten, Bewertung und Notizen</li>
+      <li>deine App-Einstellungen</li>
+    </ul>
+
+    <h4>Berechtigungen</h4>
+    <p>Die App nutzt nur die Berechtigungen für Biometrie und Fingerabdruck, und zwar für die optionale App-Sperre. Die Prüfung übernimmt Android. MindVault erfährt nur, ob sie erfolgreich war, und erhält weder biometrische Daten noch deine PIN. Die App greift nicht auf deine Kontakte, deinen Standort, deine Kamera oder dein Mikrofon zu. Bilder wählst du einzeln über die Auswahl von Android aus. Ausgewählte Bilder werden als Kopie im privaten Speicher der App abgelegt.</p>
+
+    <h4>Android-Backup und Gerätewechsel</h4>
+    <p>Wenn du in Android die Sicherung eingeschaltet hast oder Daten auf ein neues Gerät überträgst, kann Android die Datenbank der App, ihre Einstellungen und die Coverbilder sichern beziehungsweise übertragen. Profilbilder gehören nicht dazu. Ein Cloud-Backup läuft über dein Google-Konto. Dafür gelten die Bedingungen von Google. Wir haben keinen Zugriff darauf. Du kannst die Sicherung in den Android-Einstellungen abschalten.</p>
+
+    <h4>Export und Import</h4>
+    <p>Ein Export findet nur statt, wenn du ihn auslöst. Du wählst Speicherort und Datei. Die JSON-Datei ist nicht verschlüsselt und kann sensible Angaben enthalten. Bewahre sie entsprechend auf. Profilbilder sind nicht enthalten.</p>
+
+    <h4>Löschen</h4>
+    <p>Einträge löschst du in der App. Über die Android-Einstellungen („Speicherinhalt löschen“) oder durch Deinstallieren entfernst du die lokalen Daten der App. Exportierte Dateien und vorhandene Backups musst du gesondert löschen.</p>
+
+    <h3>3. Angaben über andere Menschen</h3>
+    <p>In MindVault speicherst du Angaben über andere Menschen. Bei ausschließlich persönlicher oder familiärer Nutzung gilt die DSGVO dafür nicht (Art. 2 Abs. 2 lit. c DSGVO). Nutzt du die App beruflich oder geschäftlich, bist du selbst für diese Daten verantwortlich.</p>
+
+    <h3>4. Diese Website</h3>
+    <p>Die Website setzt keine Cookies, verwendet keine Analyse und keine Werbung und lädt keine Schriften, Skripte oder Bilder von fremden Servern. Die Website merkt sich die gewählte Sprache im lokalen Speicher deines Browsers. Dieser Wert verlässt dein Gerät nicht und ist für die von dir gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst ihn über die Website-Daten deines Browsers löschen.</p>
+    <p>Sie wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA (in der EU auch GitHub B.V., Prins Bernhardplein 200, Amsterdam). Beim Aufruf wird deine IP-Adresse von GitHub zu Sicherheitszwecken protokolliert und gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren Bereitstellung). Dabei können Daten in die USA übermittelt werden. GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Die Speicherdauer legt GitHub fest. Näheres steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+
+    <h3>5. Kontaktaufnahme</h3>
+    <p>Wenn du uns eine E-Mail schreibst, verarbeiten wir deine Adresse und den Inhalt, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die Nachricht, sobald sie erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+
+    <h3>6. Deine Rechte</h3>
+    <p>Soweit wir personenbezogene Daten von dir verarbeiten, hast du das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).</p>
+</div>
+<div data-legal="en" lang="en">
+<h2 id="ds-title-en">Privacy policy</h2>
+    <p class="meta">Last updated: <span class="fill">[STAND]</span>. The German version is authoritative.</p>
+
+    <h3>1. Controller</h3>
+    <p>
+      <span class="fill">[NAME]</span><br>
+      <span class="fill">[ANSCHRIFT]</span><br>
+      Email: <span class="fill">[E-MAIL]</span>
+    </p>
+
+    <h3>2. The MindVault app</h3>
+
+    <h4>Processing on your device</h4>
+    <p>MindVault stores what you enter locally on your device. There is no user account, no registration, no server of ours and no synchronisation. The app does not request the internet permission and contains no analytics, advertising or crash-reporting libraries. We receive none of the data you store in the app.</p>
+    <p>The app stores what you enter yourself:</p>
+    <ul>
+      <li>details about people, such as names, profile picture, places of residence, date of birth, relationship status and relations, education and job, categories, tags and notes</li>
+      <li>meetings with date, time, type of contact, participants, topics and notes</li>
+      <li>movies and series with title, cover image, dates, rating and notes</li>
+      <li>your app settings</li>
+    </ul>
+
+    <h4>Permissions</h4>
+    <p>The app only uses the biometric and fingerprint permissions, for the optional app lock. Android performs the check. MindVault only learns whether it succeeded and receives neither biometric data nor your PIN. The app does not access your contacts, location, camera or microphone. You pick images one at a time with Android's picker. Picked images are copied into the app's private storage.</p>
+
+    <h4>Android backup and device transfer</h4>
+    <p>If you have turned on backup in Android, or transfer data to a new device, Android may back up or transfer the app's database, its settings and the cover images. Profile pictures are not included. A cloud backup runs through your Google account and is subject to Google's terms. We have no access to it. You can turn backup off in the Android settings.</p>
+
+    <h4>Export and import</h4>
+    <p>An export happens only when you start it. You choose the location and file. The JSON file is not encrypted and may contain sensitive details, so keep it safe. Profile pictures are not included.</p>
+
+    <h4>Deletion</h4>
+    <p>You delete entries in the app. Clearing the app's storage in the Android settings, or uninstalling it, removes the app's local data. Exported files and existing backups have to be deleted separately.</p>
+
+    <h3>3. Details about other people</h3>
+    <p>In MindVault you store details about other people. For purely personal or household use the GDPR does not apply to this (Art. 2 (2) (c) GDPR). If you use the app for professional or business purposes, you are responsible for that data yourself.</p>
+
+    <h3>4. This website</h3>
+    <p>This website sets no cookies, uses no analytics or advertising, and loads no fonts, scripts or images from third-party servers. The website remembers your chosen language in your browser's local storage. The value never leaves your device and is required for the function you asked for (§ 25 (2) no. 2 TDDDG). You can delete it through your browser's site data.</p>
+    <p>It is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA (in the EU also GitHub B.V., Prins Bernhardplein 200, Amsterdam). When you visit it, GitHub logs and stores your IP address for security purposes. The legal basis is Art. 6 (1) (f) GDPR (legitimate interest in providing the site securely). Data may be transferred to the USA. GitHub is certified under the EU-U.S. Data Privacy Framework. GitHub determines the retention period. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+
+    <h3>5. Contacting us</h3>
+    <p>If you email us, we process your address and message to answer your request (Art. 6 (1) (f) GDPR). We delete the message once the matter is settled and no statutory retention duty applies.</p>
+
+    <h3>6. Your rights</h3>
+    <p>Where we process personal data about you, you have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21). You may also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR).</p>
+</div>
+</div>
+</dialog>
+<noscript><style>.modal { display: block; position: static; max-height: none; margin: 24px auto; } .modal-bar { display: none; }</style></noscript>
 
 <script>
   (function () {
@@ -704,7 +842,6 @@
     var EN = {};
     nodes.forEach(function (el) { EN[el.getAttribute("data-i18n")] = el.textContent; });
 
-    var linkPrivacy = document.getElementById("link-privacy");
     var btnEn = document.getElementById("lang-en");
     var btnDe = document.getElementById("lang-de");
 
@@ -715,7 +852,7 @@
         var key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
       });
-      linkPrivacy.setAttribute("href", german ? "datenschutz.html#de" : "datenschutz.html#en");
+      showLegal(german ? "de" : "en");
       btnEn.setAttribute("aria-pressed", String(!german));
       btnDe.setAttribute("aria-pressed", String(german));
       document.documentElement.lang = lang;
@@ -729,6 +866,43 @@
 
     btnEn.addEventListener("click", function () { apply("en"); });
     btnDe.addEventListener("click", function () { apply("de"); });
+    // Imprint and privacy open as pop-ups. The address keeps a hash, so each one
+    // can still be linked directly, for example from the Play Store listing.
+    var dialogs = {
+      "#impressum": document.getElementById("dlg-impressum"),
+      "#datenschutz": document.getElementById("dlg-datenschutz"),
+      "#privacy-policy": document.getElementById("dlg-datenschutz")
+    };
+    function showLegal(lang) {
+      document.querySelectorAll("[data-legal]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-legal") !== lang;
+      });
+      var title = lang === "de" ? "ds-title" : "ds-title-en";
+      document.getElementById("dlg-datenschutz").setAttribute("aria-labelledby", title);
+    }
+    function openFromHash() {
+      var dialog = dialogs[location.hash];
+      Object.keys(dialogs).forEach(function (key) {
+        if (dialogs[key] !== dialog && dialogs[key].open) dialogs[key].close();
+      });
+      if (!dialog) return;
+      if (location.hash === "#privacy-policy") showLegal("en");
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+    Object.keys(dialogs).forEach(function (key) {
+      var dialog = dialogs[key];
+      if (dialog.dataset.wired) return;
+      dialog.dataset.wired = "1";
+      // a click on the dimmed backdrop lands on the dialog element itself
+      dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener("close", function () {
+        if (dialogs[location.hash] === dialog) history.replaceState(null, "", location.pathname + location.search);
+        showLegal(document.documentElement.lang);
+      });
+    });
+    window.addEventListener("hashchange", openFromHash);
+    openFromHash();
   })();
 </script>
 
