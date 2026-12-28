@@ -1,1 +1,1 @@
-# MiindVault---Android-App
+# MindVault---Android-App

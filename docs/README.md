@@ -1,7 +1,8 @@
 # mindvault-web
 
-Impressum und Datenschutzerklärung der Android-App MindVault. Reines HTML und CSS, ohne
-Skripte, Cookies oder Inhalte von fremden Servern.
+Website der Android-App MindVault: Landingpage (`index.html`), Impressum und
+Datenschutzerklärung. Ohne Cookies und ohne Inhalte von fremden Servern. Die Landingpage
+hat ein kleines Skript für die Sprachumschaltung.
 
 ## Vor der Veröffentlichung der App ersetzen
 
