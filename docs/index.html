@@ -48,6 +48,7 @@
      sitting in the left margin on wide screens — an archive catalogue. */
   :root {
     --ink: #0d1118;
+    --on-brass: #11161f;
     --surface: #151b26;
     --surface-2: #1c2433;
     --line: #28313f;
@@ -70,6 +71,7 @@
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
       --ink: #f5f6f9;
+      --on-brass: #ffffff;
       --surface: #ffffff;
       --surface-2: #eef0f5;
       --line: #dbdfe8;
@@ -85,6 +87,7 @@
 
   :root[data-theme="light"] {
     --ink: #f5f6f9;
+    --on-brass: #ffffff;
     --surface: #ffffff;
     --surface-2: #eef0f5;
     --line: #dbdfe8;
@@ -99,6 +102,22 @@
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+
+  /* Markierter Text bekommt die Akzentfarbe. Die Schriftfarbe ist ein Token,
+     weil das Messing im hellen Modus dunkel wird — Schwarz darauf käme nur auf
+     3,8:1 und bliebe unter den 4,5:1, die Fließtext braucht. */
+  ::selection {
+    background-color: var(--brass);
+    color: var(--on-brass);
+  }
+
+  /* Auf den messingfarbenen Flächen selbst wäre Messing auf Messing unsichtbar,
+     dort dreht sich die Markierung um. */
+  .cta:not(.ghost)::selection,
+  .lang button[aria-pressed="true"]::selection {
+    background-color: var(--ink);
+    color: var(--brass);
+  }
 
   body {
     background: var(--ink);
