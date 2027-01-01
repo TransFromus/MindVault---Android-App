@@ -642,12 +642,14 @@
   .ui { position: absolute; inset: 0; padding: 20px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); color: var(--tx); }
   .ui.night { --bg: #11161f; --tx: #e7eaf1; --dm: #929cb0; --cd: #1c2433; --ac: #c9a976; }
   .ui.day { --bg: #f5f6f9; --tx: #161b26; --dm: #5d667a; --cd: #ffffff; --ac: #8a6c3c; }
-  .ui strong { font-family: var(--display); font-size: 1.15rem; letter-spacing: -.01em; }
-  .ui div { display: flex; gap: 9px; align-items: center; padding: 12px 14px; border-radius: 13px; background: var(--cd); font-size: .84rem; line-height: 1.4; }
+  .ui strong { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-size: 1.15rem; letter-spacing: -.01em; }
+  .ui svg { width: 18px; height: 18px; margin-right: 13px; fill: none; stroke: var(--ac); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .ui div { display: flex; justify-content: space-between; gap: 9px; align-items: center; padding: 12px 14px; border-radius: 13px; background: var(--cd); font-size: .84rem; line-height: 1.4; }
   .ui div span { color: var(--dm); }
   .ui div b { color: var(--ac); font-weight: 600; }
-  .ui.day { text-align: right; }
-  .ui.day div { justify-content: flex-end; }
+  .ui .pick { display: flex; gap: 2px; margin-right: -4px; }
+  .pick i { padding: 1px 8px; border-radius: 20px; font: 500 .68rem/1.5 var(--mono); color: var(--dm); }
+  html:lang(en) .pick i:first-child, html:lang(de) .pick i:last-child { background: var(--ac); color: var(--cd); }
   @container (max-width: 345px) {
     .ui { padding: 20px 12px; }
     .ui strong { font-size: 1rem; line-height: 1.84rem; }
@@ -1124,14 +1126,14 @@
       <div class="row">
         <div class="row-text" data-run>
           <span class="mark a">07</span>
-          <h3 class="a" style="--t:60" data-i18n="f7t">Light, dark, English, Deutsch</h3>
+          <h3 class="a" style="--t:60" data-i18n="f7t">Light, dark, English, German</h3>
           <p class="a" style="--t:130" data-i18n="f7b">Both themes and both languages, switched in the app and remembered.</p>
         </div>
         <div class="demo" data-run="demo" aria-hidden="true">
           <div class="dm d7">
             <div class="d7-box a">
-              <div class="ui night"><strong>Settings</strong><div><span>Theme</span><b>Dark</b></div><div><span>Language</span><b>English</b></div><div><span>People</span><b>128</b></div><div><span>Meetings</span><b>24</b></div></div>
-              <div class="d7-win a"><div class="d7-in a"><div class="ui day"><strong>Einstellungen</strong><div><span>Design</span><b>Hell</b></div><div><span>Sprache</span><b>Deutsch</b></div><div><span>Personen</span><b>128</b></div><div><span>Treffen</span><b>24</b></div></div></div></div>
+              <div class="ui night"><strong><span data-i18n="d7-h">Settings</span><svg viewBox="0 0 16 16"><path d="M13 9.7A5.6 5.6 0 0 1 6.3 3a5.6 5.6 0 1 0 6.7 6.7Z"/></svg></strong><div><span data-i18n="d7-l1">Theme</span><b data-i18n="d7-dark">Dark</b></div><div><span data-i18n="d7-l2">Language</span><b class="pick"><i>EN</i><i>DE</i></b></div><div><span data-i18n="f1t">People</span><b>128</b></div><div><span data-i18n="t1">Meetings</span><b>24</b></div></div>
+              <div class="d7-win a"><div class="d7-in a"><div class="ui day"><strong><span data-i18n="d7-h">Settings</span><svg viewBox="0 0 16 16"><path d="M10.9 8a2.9 2.9 0 1 1-5.8 0a2.9 2.9 0 1 1 5.8 0M8 1.3v1.4M8 13.3v1.4M1.3 8h1.4M13.3 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1"/></svg></strong><div><span data-i18n="d7-l1">Theme</span><b data-i18n="d7-light">Light</b></div><div><span data-i18n="d7-l2">Language</span><b class="pick"><i>EN</i><i>DE</i></b></div><div><span data-i18n="f1t">People</span><b>128</b></div><div><span data-i18n="t1">Meetings</span><b>24</b></div></div></div></div>
               <i class="d7-edge a"></i>
             </div>
           </div>
@@ -1198,7 +1200,7 @@
                 <div class="tile a" style="--t:80"><b data-roll="80">24</b><span class="cap" data-i18n="t1">Meetings</span></div>
                 <div class="tile a" style="--t:160"><b data-roll="160">87h 35min</b><span class="cap" data-i18n="t2">Time together</span></div>
                 <div class="tile a" style="--t:240"><b data-roll="240">3h 39min</b><span class="cap" data-i18n="t3">Average</span></div>
-                <div class="tile a" style="--t:320"><b data-roll="320">2.4</b><span class="cap" data-i18n="t4">Per month</span></div>
+                <div class="tile a" style="--t:320"><b data-roll="320" data-i18n="t4-v">2.4</b><span class="cap" data-i18n="t4">Per month</span></div>
               </div>
               <div class="chips" style="flex-wrap:wrap">
                 <span class="chip a pop" style="--t:480">Gaming · 11</span>
@@ -1294,14 +1296,15 @@
     <a href="#impressum" id="link-imprint" data-i18n="nav-imprint">Imprint</a>
     <a href="#datenschutz" id="link-privacy" data-i18n="nav-privacy">Privacy</a>
     <span class="spacer"></span>
-    <span data-i18n="foot">MindVault 6.0 · Android 8.0 and newer · English and Deutsch</span>
+    <span data-i18n="foot">MindVault 6.0 · Android 8.0 and newer · English and German</span>
   </div>
 </footer>
 
 <dialog class="modal" id="dlg-impressum" aria-labelledby="imp-title">
 <div class="modal-scroll">
-<div class="modal-bar"><form method="dialog"><button class="modal-close" autofocus>✕<span class="sr"> Schließen / Close</span></button></form></div>
+<div class="modal-bar"><form method="dialog"><button class="modal-close" autofocus>✕<span class="sr" data-i18n="close"> Close</span></button></form></div>
 <div class="modal-body">
+<div data-legal="de" lang="de">
 <h2 id="imp-title">Impressum</h2>
 
     <h3>Angaben gemäß § 5 DDG</h3>
@@ -1319,11 +1322,31 @@
     <h3>Umsatzsteuer-Identifikationsnummer</h3>
     <p>Gemäß § 27a UStG: <span class="fill">[UST-IDNR]</span></p>
 </div>
+<div data-legal="en" lang="en">
+<h2 id="imp-title-en">Imprint</h2>
+    <p class="meta">The German version is authoritative.</p>
+
+    <h3>Information pursuant to § 5 DDG</h3>
+    <p>
+      <span class="fill">[NAME]</span><br>
+      <span class="fill">[ANSCHRIFT]</span>
+    </p>
+
+    <h3>Contact</h3>
+    <p>
+      Email: <span class="fill">[E-MAIL]</span><br>
+      Phone: <span class="fill">[TELEFON]</span>
+    </p>
+
+    <h3>VAT identification number</h3>
+    <p>Pursuant to § 27a UStG: <span class="fill">[UST-IDNR]</span></p>
+</div>
+</div>
 </div>
 </dialog>
 <dialog class="modal" id="dlg-datenschutz" aria-labelledby="ds-title">
 <div class="modal-scroll">
-<div class="modal-bar"><form method="dialog"><button class="modal-close" autofocus>✕<span class="sr"> Schließen / Close</span></button></form></div>
+<div class="modal-bar"><form method="dialog"><button class="modal-close" autofocus>✕<span class="sr" data-i18n="close"> Close</span></button></form></div>
 <div class="modal-body">
 <div data-legal="de" lang="de">
 <h2 id="ds-title">Datenschutzerklärung</h2>
@@ -1424,7 +1447,7 @@
 </div>
 </div>
 </dialog>
-<noscript><style>.modal { display: block; position: static; max-height: none; margin: 24px auto; opacity: 1; transform: none; } .modal-scroll { overflow: visible; } .modal-bar { display: none; }</style></noscript>
+<noscript><style>.modal { display: block; position: static; max-height: none; margin: 24px auto; opacity: 1; transform: none; } .modal-body { padding-top: 32px; } [data-legal] + [data-legal] { margin-top: 48px; } .modal-scroll { overflow: visible; } .modal-bar { display: none; }</style></noscript>
 
 <script>
   (function () {
@@ -1458,7 +1481,7 @@
       f5b: "Aus deinen Treffen berechnet, nie eingetippt: wie oft ihr euch seht, wie viel Zeit das ergibt, welche Themen wiederkehren, wer meistens mit dabei ist.",
       f6t: "Suche und Filter",
       f6b: "Findet Personen und Treffen zugleich, über Namen, Themen oder Teilnehmer. Filter lassen sich kombinieren und bleiben gespeichert.",
-      f7t: "Hell, dunkel, Deutsch, English",
+      f7t: "Hell, dunkel, Deutsch, Englisch",
       f7b: "Beide Designs und beide Sprachen, in der App umschaltbar und gespeichert.",
 
       "shots-mark": "Die App",
@@ -1496,7 +1519,7 @@
 
       "nav-imprint": "Impressum",
       "nav-privacy": "Datenschutz",
-      foot: "MindVault 6.0 · ab Android 8.0 · Deutsch und English",
+      foot: "MindVault 6.0 · ab Android 8.0 · Deutsch und Englisch",
 
       // the small scenes
       hc1: "Gaming Freunde",
@@ -1521,6 +1544,13 @@
       "d4-t2": "Projekt",
       "d5-avg": "Ø 2,4 pro Monat",
       "m-t2": "Projekt · 6",
+      "d7-h": "Einstellungen",
+      "d7-l1": "Design",
+      "d7-l2": "Sprache",
+      "d7-dark": "Dunkel",
+      "d7-light": "Hell",
+      "t4-v": "2,4",
+      close: " Schließen",
       "d1-v2": "Hamburg",
       "d1-v3": "Osaka, Berlin",
 
@@ -1562,6 +1592,7 @@
 
     // Headlines are set word by word, so each word can rise on its own.
     function setText(el, text) {
+      if (el.dataset.roll) el.number = text;
       if (!el.hasAttribute("data-split")) { el.textContent = text; return; }
       var block = el.closest("[data-run]");
       var played = block && block.classList.contains("run");
@@ -1621,8 +1652,9 @@
       document.querySelectorAll("[data-legal]").forEach(function (el) {
         el.hidden = el.getAttribute("data-legal") !== lang;
       });
-      var title = lang === "de" ? "ds-title" : "ds-title-en";
-      document.getElementById("dlg-datenschutz").setAttribute("aria-labelledby", title);
+      var suffix = lang === "de" ? "" : "-en";
+      document.getElementById("dlg-datenschutz").setAttribute("aria-labelledby", "ds-title" + suffix);
+      document.getElementById("dlg-impressum").setAttribute("aria-labelledby", "imp-title" + suffix);
     }
     function openFromHash() {
       var dialog = dialogs[location.hash];
