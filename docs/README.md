@@ -2,8 +2,16 @@
 
 Website der Android-App MindVault: alles in `index.html`.
 Impressum und Datenschutzerklärung sind Pop-ups (`#impressum`, `#datenschutz`, auf Englisch
-`#privacy-policy`). Ohne Cookies und ohne Inhalte von fremden Servern. Die Landingpage
-hat ein kleines Skript für die Sprachumschaltung.
+`#privacy-policy`). Ohne Cookies und ohne Inhalte von fremden Servern. Eigene Skripte gibt
+es für Sprachumschaltung, Pop-ups, Fortschrittsbalken und den Start der Animationen.
+
+## Animationen
+
+- Das Aussehen steht im CSS, das Skript am Ende der Datei legt nur fest, wann etwas startet.
+- Das CSS beschreibt immer den fertigen Zustand, die `@keyframes` nur den Weg dorthin. Ohne
+  JavaScript und bei der Systemeinstellung „Bewegung reduzieren“ ist die Seite deshalb vollständig.
+- Die Verzögerung eines Elements steht direkt am Element: `style="--t:300"` (Millisekunden).
+- Nur `transform` und `opacity` bewegen, sonst ruckelt es beim Scrollen.
 
 ## Vor der Veröffentlichung der App ersetzen
 
