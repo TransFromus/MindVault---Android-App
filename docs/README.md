@@ -13,6 +13,14 @@ es für Sprachumschaltung, Pop-ups, Fortschrittsbalken und den Start der Animati
 - Die Verzögerung eines Elements steht direkt am Element: `style="--t:300"` (Millisekunden).
 - Nur `transform` und `opacity` bewegen, sonst ruckelt es beim Scrollen.
 
+## Abschnitt „Erweiterung“
+
+- Name, Funktionen und Preis stammen aus der App. Die englischen Texte stehen im HTML, die
+  deutschen in der Tabelle `DE` im Skript. Ändert sich der Preis, `x-price` an beiden Stellen anpassen.
+- Sobald man in der App kaufen kann, „Coming soon“ und „Demnächst“ (`x-soon`) ersetzen oder löschen.
+- Filmtitel und Plakate sind erfunden. Die Plakate liegen als kleine WebP-Bilder in der Datei, weil
+  sie als Vektorgrafik beim ersten Anzeigen geruckelt haben.
+
 ## Vor der Veröffentlichung der App ersetzen
 
 | Platzhalter | Bedeutung | Datei |
